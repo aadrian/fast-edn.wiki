@@ -58,6 +58,5 @@ turn a hit into a miss.
 ## Result
 
 On documents with repeated keywords, parsing is 15–39% faster and allocates 30–93% less; documents without
-keywords are unchanged. The cost is about 10 ns for each keyword the cache has not seen yet, which shows only
-when almost every keyword is new (about +9% on a test file of randomly generated keys with an empty cache).
-For such data, `{:keyword-cache false}` switches the cache off and gives the old speed.
+keywords are unchanged. For data where almost every keyword is new, such as generated keys, there is nothing to
+reuse; `{:keyword-cache false}` turns the cache off.
